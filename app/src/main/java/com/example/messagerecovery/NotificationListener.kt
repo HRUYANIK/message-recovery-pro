@@ -6,11 +6,12 @@ import android.service.notification.StatusBarNotification
 
 class NotificationListener : NotificationListenerService() {
 
-    override fun onNotificationPosted(sbn: StatusBarNotification) {
-        val extras = sbn.notification.extras
-        val title = extras.getString("android.title")
-        val text = extras.getCharSequence("android.text")?.toString()
+  override fun onNotificationRemoved(sbn: StatusBarNotification) {
+    val extras = sbn.notification.extras
+    val title = extras.getString("android.title") ?: "Unknown"
 
-        println("Mesaj: $title -> $text")
-    }
+    AppDatabase.getInstance(applicationContext)
+        .messageDao()
+        .markAsDeleted(title)
+}
 }
